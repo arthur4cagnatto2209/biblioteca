@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookHaven - Sua Livraria Online</title>
+    <!-- Carrega o Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carrega a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Define a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Classe auxiliar para esconder/mostrar páginas */
+        .page-container {
+            display: none; /* Escondido por padrão */
+        }
+        .active-page {
+            display: block; /* Mostra a página ativa */
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <!-- Navbar -->
+    <nav class="bg-slate-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex-shrink-0 flex items-center nav-link" data-page="page-home">
+                    <svg class="h-8 w-8 text-indigo-400 mr-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18c-2.305 0-4.408.867-6 2.292m0-14.25v14.25" />
+                    </svg>
+                    <span class="font-bold text-xl">BookHaven</span>
+                </a>
+                
+                <!-- Links de Navegação -->
+                <div class="hidden md:flex md:space-x-4">
+                    <a href="#" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-slate-700 hover:text-white" data-page="page-home">Home</a>
+                    <a href="#" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-slate-700 hover:text-white" data-page="page-login">Login</a>
+                    <a href="#" class="nav-link px-3 py-2 rounded-md text-sm font-medium text-gray-300 hover:bg-slate-700 hover:text-white" data-page="page-register">Cadastro</a>
+                    <!-- Link de Admin (inicialmente escondido) -->
+                    <a href="#" id="admin-nav-link" class="nav-link hidden px-3 py-2 rounded-md text-sm font-medium text-yellow-400 hover:bg-slate-700 hover:text-yellow-300" data-page="page-admin">Admin</a>
+                    <a href="#" id="logout-link" class="nav-link hidden px-3 py-2 rounded-md text-sm font-medium text-red-400 hover:bg-slate-700 hover:text-red-300" data-page="page-logout">Sair</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Conteúdo Principal -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Página 1: Home (Listagem de Livros) -->
+        <div id="page-home" class="page-container active-page">
+            <h1 class="text-3xl font-bold text-slate-800 mb-6">Nossos Livros</h1>
+            <div id="book-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                <!-- Livros serão inseridos aqui via JS -->
+                <p>Carregando livros...</p>
+            </div>
+        </div>
+
+        <!-- Página 4: Login -->
+        <div id="page-login" class="page-container">
+            <div class="max-w-md mx-auto bg-white rounded-lg shadow-xl p-8 mt-10">
+                <h2 class="text-2xl font-bold text-center text-slate-800 mb-6">Acessar Conta</h2>
+                <form id="login-form">
+                    <div class="mb-4">
+                        <label for="login-email" class="block text-sm font-medium text-gray-700">Email</label>
+                        <input type="email" id="login-email" name="email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="login-password" class="block text-sm font-medium text-gray-700">Senha</label>
+                        <input type="password" id="login-password" name="password" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                    </div>
+                    <button type="submit" class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        Entrar
+                    </button>
+                    <p class="text-center text-sm text-gray-600 mt-4">
+                        Não tem conta? 
+                        <a href="#" class="nav-link font-medium text-indigo-600 hover:text-indigo-500" data-page="page-register">
+                            Cadastre-se
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Página 1: Cadastro de Usuário -->
+        <div id="page-register" class="page-container">
+            <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-xl p-8 mt-10">
+                <h2 class="text-2xl font-bold text-center text-slate-800 mb-6">Criar Nova Conta</h2>
+                <form id="register-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Coluna 1 -->
+                    <div>
+                        <div class="mb-4">
+                            <label for="reg-nome" class="block text-sm font-medium text-gray-700">Nome</label>
+                            <input type="text" id="reg-nome" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-sobrenome" class="block text-sm font-medium text-gray-700">Sobrenome</label>
+                            <input type="text" id="reg-sobrenome" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-cpf" class="block text-sm font-medium text-gray-700">CPF</label>
+                            <input type="text" id="reg-cpf" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-email" class="block text-sm font-medium text-gray-700">Email</label>
+                            <input type="email" id="reg-email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-senha" class="block text-sm font-medium text-gray-700">Senha</label>
+                            <input type="password" id="reg-senha" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                    </div>
+                    <!-- Coluna 2 -->
+                    <div>
+                        <div class="mb-4">
+                            <label for="reg-rua" class="block text-sm font-medium text-gray-700">Rua</label>
+                            <input type="text" id="reg-rua" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-cep" class="block text-sm font-medium text-gray-700">CEP</label>
+                            <input type="text" id="reg-cep" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-cidade" class="block text-sm font-medium text-gray-700">Cidade</label>
+                            <input type="text" id="reg-cidade" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-estado" class="block text-sm font-medium text-gray-700">Estado</EStado></label>
+                            <input type="text" id="reg-estado" maxlength="2" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                        <div class="mb-4">
+                            <label for="reg-telefone" class="block text-sm font-medium text-gray-700">Telefone</label>
+                            <input type="tel" id="reg-telefone" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" required>
+                        </div>
+                    </div>
+                    <!-- Botão de Envio -->
+                    <div class="md:col-span-2 text-center">
+                        <button type="submit" class="w-full md:w-1/2 bg-indigo-600 text-white py-2 px-4 rounded-md font-medium hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                            Cadastrar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Página 2: Administração de Usuários -->
+        <div id="page-admin" class="page-container">
+            <h1 class="text-3xl font-bold text-slate-800 mb-6">Administração de Usuários</h1>
+            
+            <!-- Barra de Busca -->
+            <div class="mb-4 bg-white p-4 rounded-lg shadow">
+                <label for="search-id" class="block text-sm font-medium text-gray-700">Buscar Usuário por ID</label>
+                <div class="mt-1 flex rounded-md shadow-sm">
+                    <input type="text" id="search-id" class="flex-1 block w-full rounded-none rounded-l-md px-3 py-2 border border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500" placeholder="Digite o ID do usuário">
+                    <button id="search-button" class="inline-flex items-center px-4 py-2 border border-l-0 border-gray-300 bg-indigo-600 text-white rounded-r-md hover:bg-indigo-700">
+                        Buscar
+                    </button>
+                    <button id="clear-search-button" class="ml-2 inline-flex items-center px-4 py-2 border border-transparent bg-gray-600 text-white rounded-md hover:bg-gray-700">
+                        Limpar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabela de Usuários -->
+            <div class="bg-white shadow-xl rounded-lg overflow-hidden">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nome</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Email</th>
+                            <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Telefone</th>
+                            <th scope="col" class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="user-table-body" class="bg-white divide-y divide-gray-200">
+                        <!-- Linhas da tabela serão inseridas aqui via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modal: Visualizar Usuário -->
+    <div id="view-user-modal" class="hidden fixed z-10 inset-0 overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <!-- Background overlay -->
+            <div class="modal-backdrop fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+            <!-- Modal content -->
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-lg sm:w-full">
+                <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                    <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4" id="modal-title">Detalhes do Usuário</h3>
+                    <div id="view-user-content" class="text-sm text-gray-700 space-y-2">
+                        <!-- Conteúdo injetado via JS -->
+                    </div>
+                </div>
+                <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                    <button type="button" class="modal-close-button mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Editar Usuário -->
+    <div id="edit-user-modal" class="hidden fixed z-10 inset-0 overflow-y-auto">
+        <div class="flex items-center justify-center min-h-screen pt-4 px-4 pb-20 text-center sm:block sm:p-0">
+            <div class="modal-backdrop fixed inset-0 bg-gray-500 bg-opacity-75 transition-opacity"></div>
+            <span class="hidden sm:inline-block sm:align-middle sm:h-screen" aria-hidden="true">&#8203;</span>
+            <div class="inline-block align-bottom bg-white rounded-lg text-left overflow-hidden shadow-xl transform transition-all sm:my-8 sm:align-middle sm:max-w-3xl sm:w-full">
+                <form id="edit-user-form">
+                    <div class="bg-white px-4 pt-5 pb-4 sm:p-6 sm:pb-4">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900 mb-6">Editar Usuário</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Coluna 1 -->
+                            <div>
+                                <input type="hidden" id="edit-id">
+                                <div class="mb-4">
+                                    <label for="edit-nome" class="block text-sm font-medium text-gray-700">Nome</label>
+                                    <input type="text" id="edit-nome" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="edit-sobrenome" class="block text-sm font-medium text-gray-700">Sobrenome</label>
+                                    <input type="text" id="edit-sobrenome" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="edit-cpf" class="block text-sm font-medium text-gray-700">CPF</label>
+                                    <input type="text" id="edit-cpf" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="edit-email" class="block text-sm font-medium text-gray-700">Email</label>
+                                    <input type="email" id="edit-email" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                            </div>
+                            <!-- Coluna 2 -->
+                            <div>
+                                <div class="mb-4">
+                                    <label for="edit-rua" class="block text-sm font-medium text-gray-700">Rua</label>
+                                    <input type="text" id="edit-rua" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="edit-cep" class="block text-sm font-medium text-gray-700">CEP</label>
+                                    <input type="text" id="edit-cep" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="edit-cidade" class="block text-sm font-medium text-gray-700">Cidade</label>
+                                    <input type="text" id="edit-cidade" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="edit-estado" class="block text-sm font-medium text-gray-700">Estado</label>
+                                    <input type="text" id="edit-estado" maxlength="2" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="edit-telefone" class="block text-sm font-medium text-gray-700">Telefone</label>
+                                    <input type="tel" id="edit-telefone" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-gray-50 px-4 py-3 sm:px-6 sm:flex sm:flex-row-reverse">
+                        <button type="submit" class="w-full inline-flex justify-center rounded-md border border-transparent shadow-sm px-4 py-2 bg-indigo-600 text-base font-medium text-white hover:bg-indigo-700 sm:ml-3 sm:w-auto sm:text-sm">
+                            Salvar Alterações
+                        </button>
+                        <button type="button" class="modal-close-button mt-3 w-full inline-flex justify-center rounded-md border border-gray-300 shadow-sm px-4 py-2 bg-white text-base font-medium text-gray-700 hover:bg-gray-50 sm:mt-0 sm:ml-3 sm:w-auto sm:text-sm">
+                            Cancelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Caixa de Mensagem Customizada (Substitui o alert) -->
+    <div id="message-box" class="hidden fixed z-20 bottom-10 right-10">
+        <div id="message-content" class="p-4 rounded-lg shadow-xl text-white">
+            <!-- Mensagem aqui -->
+        </div>
+    </div>
+
+
+    <!-- JavaScript da Aplicação -->
+    <script type="module">
+        // --- URLs da API ---
+        // ATUALIZADO: Removemos "http://localhost:3000" para usar URLs relativas.
+        // Isso faz com que a API seja chamada no mesmo domínio do site (ex: /users)
+        const USERS_API_URL = '/users';
+        const BOOKS_API_URL = '/books';
+
+        // --- Estado da Aplicação ---
+        let isAdmin = false;
+
+        // --- Elementos DOM ---
+        const pages = document.querySelectorAll('.page-container');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const adminNavLink = document.getElementById('admin-nav-link');
+        const logoutLink = document.getElementById('logout-link');
+
+        // Forms
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const editUserForm = document.getElementById('edit-user-form');
+        
+        // Admin Page
+        const userTableBody = document.getElementById('user-table-body');
+        const searchButton = document.getElementById('search-button');
+        const searchIdInput = document.getElementById('search-id');
+        const clearSearchButton = document.getElementById('clear-search-button');
+
+        // Home Page
+        const bookGrid = document.getElementById('book-grid');
+
+        // Modals
+        const viewUserModal = document.getElementById('view-user-modal');
+        const editUserModal = document.getElementById('edit-user-modal');
+        const viewUserContent = document.getElementById('view-user-content');
+        const modalCloseButtons = document.querySelectorAll('.modal-close-button');
+        const modalBackdrops = document.querySelectorAll('.modal-backdrop');
+
+        // Message Box
+        const messageBox = document.getElementById('message-box');
+        const messageContent = document.getElementById('message-content');
+
+        // --- Funções de Navegação ---
+
+        /**
+         * Mostra a página solicitada e esconde as outras.
+         * @param {string} pageId - O ID da div da página a ser mostrada.
+         */
+        function navigateTo(pageId) {
+            // Lógica de proteção da rota de admin
+            if (pageId === 'page-admin' && !isAdmin) {
+                showMessage('Acesso negado. Por favor, faça login como administrador.', true);
+                navigateTo('page-login'); // Redireciona para o login
+                return;
+            }
+
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+                if (page.id === pageId) {
+                    page.classList.add('active-page');
+                }
+            });
+
+            // Atualiza o estado ativo dos links da nav
+            navLinks.forEach(link => {
+                link.classList.remove('bg-slate-900', 'text-white');
+                link.classList.add('text-gray-300', 'hover:bg-slate-700');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('bg-slate-900', 'text-white');
+                    link.classList.remove('text-gray-300', 'hover:bg-slate-700');
+                }
+            });
+
+            // Carrega os dados necessários para a página
+            if (pageId === 'page-admin') {
+                fetchUsers();
+            }
+            if (pageId === 'page-home') {
+                fetchBooks();
+            }
+        }
+
+        // --- Funções da API (CRUD) ---
+
+        /**
+         * (CREATE) Cadastra um novo usuário.
+         */
+        async function handleRegister(event) {
+            event.preventDefault();
+            
+            const user = {
+                nome: document.getElementById('reg-nome').value,
+                sobrenome: document.getElementById('reg-sobrenome').value,
+                cpf: document.getElementById('reg-cpf').value,
+                email: document.getElementById('reg-email').value,
+                senha: document.getElementById('reg-senha').value,
+                rua: document.getElementById('reg-rua').value,
+                cep: document.getElementById('reg-cep').value,
+                cidade: document.getElementById('reg-cidade').value,
+                estado: document.getElementById('reg-estado').value,
+                telefone: document.getElementById('reg-telefone').value
+            };
+
+            // Validação simples (apenas checa se estão vazios, já que o 'required' cuida disso)
+            if (Object.values(user).some(val => !val)) {
+                showMessage('Todos os campos são obrigatórios!', true);
+                return;
+            }
+
+            try {
+                const response = await fetch(USERS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(user)
+                });
+
+                if (!response.ok) throw new Error('Erro ao cadastrar usuário.');
+
+                showMessage('Usuário cadastrado com sucesso!');
+                registerForm.reset();
+                navigateTo('page-login'); // Redireciona para o login após o cadastro
+
+            } catch (error) {
+                console.error('Falha no cadastro:', error);
+                showMessage(error.message, true);
+            }
+        }
+
+        /**
+         * (READ) Busca todos os usuários e preenche a tabela.
+         */
+        async function fetchUsers() {
+            try {
+                const response = await fetch(USERS_API_URL);
+                if (!response.ok) throw new Error('Erro ao buscar usuários.');
+                const users = await response.json();
+                renderUserTable(users);
+            } catch (error) {
+                console.error('Falha ao buscar usuários:', error);
+                showMessage(error.message, true);
+                userTableBody.innerHTML = `<tr><td colspan="5" class="text-center p-4 text-red-500">Falha ao carregar usuários.</td></tr>`;
+            }
+        }
+
+        /**
+         * (READ) Busca um usuário por ID (para a busca).
+         */
+        async function handleSearch() {
+            const id = searchIdInput.value;
+            if (!id) {
+                showMessage('Por favor, insira um ID.', true);
+                return;
+            }
+
+            try {
+                const response = await fetch(`${USERS_API_URL}/${id}`);
+                if (response.status === 404) {
+                    showMessage('Usuário não encontrado.', true);
+                    userTableBody.innerHTML = `<tr><td colspan="5" class="text-center p-4">Nenhum usuário encontrado com o ID ${id}.</td></tr>`;
+                    return;
+                }
+                if (!response.ok) throw new Error('Erro ao buscar usuário.');
+                
+                const user = await response.json();
+                renderUserTable([user]); // Renderiza a tabela apenas com este usuário
+
+            } catch (error) {
+                console.error('Falha na busca:', error);
+                showMessage(error.message, true);
+            }
+        }
+
+        /**
+         * (UPDATE) Atualiza um usuário.
+         */
+        async function handleUpdate(event) {
+            event.preventDefault();
+            const id = document.getElementById('edit-id').value;
+
+            const user = {
+                nome: document.getElementById('edit-nome').value,
+                sobrenome: document.getElementById('edit-sobrenome').value,
+                cpf: document.getElementById('edit-cpf').value,
+                email: document.getElementById('edit-email').value,
+                rua: document.getElementById('edit-rua').value,
+                cep: document.getElementById('edit-cep').value,
+                cidade: document.getElementById('edit-cidade').value,
+                estado: document.getElementById('edit-estado').value,
+                telefone: document.getElementById('edit-telefone').value
+                // A senha não é editada aqui por simplicidade
+            };
+
+            try {
+                const response = await fetch(`${USERS_API_URL}/${id}`, {
+                    method: 'PUT', // Ou 'PATCH' se quiser atualização parcial
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(user)
+                });
+
+                if (!response.ok) throw new Error('Erro ao atualizar usuário.');
+
+                showMessage('Usuário atualizado com sucesso!');
+                closeModal(editUserModal);
+                fetchUsers(); // Recarrega a lista
+
+            } catch (error) {
+                console.error('Falha na atualização:', error);
+                showMessage(error.message, true);
+            }
+        }
+        
+        /**
+         * (DELETE) Deleta um usuário.
+         */
+        async function deleteUser(id) {
+            // Substituímos o window.confirm por uma deleção direta com mensagem
+            // Para uma versão melhor, seria necessário um modal de confirmação.
+            try {
+                const response = await fetch(`${USERS_API_URL}/${id}`, {
+                    method: 'DELETE'
+                });
+
+                if (!response.ok) throw new Error('Erro ao deletar usuário.');
+
+                showMessage('Usuário deletado com sucesso!');
+                fetchUsers(); // Recarrega a lista
+
+            } catch (error) {
+                console.error('Falha ao deletar:', error);
+                showMessage(error.message, true);
+            }
+        }
+
+        /**
+         * (READ) Busca os livros para a Home.
+         */
+        async function fetchBooks() {
+            try {
+                const response = await fetch(BOOKS_API_URL);
+                if (!response.ok) throw new Error('Erro ao buscar livros.');
+                const books = await response.json();
+                
+                bookGrid.innerHTML = ''; // Limpa o "Carregando"
+                books.forEach(book => {
+                    bookGrid.innerHTML += `
+                        <div class="bg-white rounded-lg shadow-md overflow-hidden transform transition-all hover:scale-105">
+                            <img src="${book.imageUrl}" alt="${book.title}" class="w-full h-64 object-cover" onerror="this.src='https://placehold.co/300x450/cccccc/333333?text=Imagem+N%C3%A3o+Dispon%C3%ADvel'">
+                            <div class="p-4">
+                                <h3 class="font-bold text-lg text-slate-800 truncate">${book.title}</h3>
+                                <p class="text-sm text-gray-600 mb-2">${book.author}</p>
+                                <p class="text-xl font-bold text-indigo-600">R$ ${book.price.toFixed(2).replace('.', ',')}</p>
+                            </div>
+                        </div>
+                    `;
+                });
+
+            } catch (error) {
+                console.error('Falha ao buscar livros:', error);
+                showMessage(error.message, true);
+                bookGrid.innerHTML = `<p class="text-red-500 col-span-full">Falha ao carregar livros.</p>`;
+            }
+        }
+
+
+        // --- Funções de Renderização e UI ---
+
+        /**
+         * Preenche a tabela de usuários com os dados.
+         * @param {Array} users - Lista de usuários.
+         */
+        function renderUserTable(users) {
+            userTableBody.innerHTML = ''; // Limpa a tabela
+            if (users.length === 0) {
+                userTableBody.innerHTML = `<tr><td colspan="5" class="text-center p-4">Nenhum usuário cadastrado.</td></tr>`;
+                return;
+            }
+            
+            users.forEach(user => {
+                const row = document.createElement('tr');
+                row.className = "hover:bg-gray-50";
+                row.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">${user.id}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${user.nome} ${user.sobrenome}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${user.email}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-700">${user.telefone}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
+                        <button class="view-btn text-blue-600 hover:text-blue-900" data-id="${user.id}">Visualizar</button>
+                        <button class="edit-btn text-indigo-600 hover:text-indigo-900" data-id="${user.id}">Editar</button>
+                        <button class="delete-btn text-red-600 hover:text-red-900" data-id="${user.id}">Apagar</button>
+                    </td>
+                `;
+                userTableBody.appendChild(row);
+            });
+
+            // Adiciona event listeners aos novos botões
+            document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', (e) => openViewModal(e.target.dataset.id)));
+            document.querySelectorAll('.edit-btn').forEach(btn => btn.addEventListener('click', (e) => openEditModal(e.target.dataset.id)));
+            document.querySelectorAll('.delete-btn').forEach(btn => btn.addEventListener('click', (e) => deleteUser(e.target.dataset.id)));
+        }
+
+        /**
+         * (Modal) Abre o modal de visualização.
+         */
+        async function openViewModal(id) {
+            try {
+                const response = await fetch(`${USERS_API_URL}/${id}`);
+                if (!response.ok) throw new Error('Usuário não encontrado.');
+                const user = await response.json();
+                
+                viewUserContent.innerHTML = `
+                    <p><strong>ID:</strong> ${user.id}</p>
+                    <p><strong>Nome:</strong> ${user.nome} ${user.sobrenome}</p>
+                    <p><strong>Email:</strong> ${user.email}</p>
+                    <p><strong>CPF:</strong> ${user.cpf}</p>
+                    <p><strong>Telefone:</strong> ${user.telefone}</p>
+                    <hr class="my-2">
+                    <p><strong>Endereço:</strong> ${user.rua}, ${user.cidade} - ${user.estado}, CEP ${user.cep}</p>
+                `;
+                viewUserModal.classList.remove('hidden');
+            } catch (error) {
+                showMessage(error.message, true);
+            }
+        }
+
+        /**
+         * (Modal) Abre o modal de edição e preenche o formulário.
+         */
+        async function openEditModal(id) {
+             try {
+                const response = await fetch(`${USERS_API_URL}/${id}`);
+                if (!response.ok) throw new Error('Usuário não encontrado.');
+                const user = await response.json();
+                
+                // Preenche o formulário de edição
+                document.getElementById('edit-id').value = user.id;
+                document.getElementById('edit-nome').value = user.nome;
+                document.getElementById('edit-sobrenome').value = user.sobrenome;
+                document.getElementById('edit-cpf').value = user.cpf;
+                document.getElementById('edit-email').value = user.email;
+                document.getElementById('edit-rua').value = user.rua;
+                document.getElementById('edit-cep').value = user.cep;
+                document.getElementById('edit-cidade').value = user.cidade;
+                document.getElementById('edit-estado').value = user.estado;
+                document.getElementById('edit-telefone').value = user.telefone;
+                
+                editUserModal.classList.remove('hidden');
+            } catch (error) {
+                showMessage(error.message, true);
+            }
+        }
+
+        /**
+         * (Modal) Fecha qualquer modal aberto.
+         */
+        function closeModal(modal) {
+            modal.classList.add('hidden');
+        }
+
+        /**
+         * Mostra uma mensagem customizada (toast).
+         * @param {string} message - A mensagem a ser exibida.
+         * @param {boolean} [isError=false] - Se true, mostra uma mensagem de erro (vermelha).
+         */
+        function showMessage(message, isError = false) {
+            messageContent.textContent = message;
+            
+            // Define a cor
+            messageContent.classList.remove('bg-green-600', 'bg-red-600');
+            if (isError) {
+                messageContent.classList.add('bg-red-600');
+            } else {
+                messageContent.classList.add('bg-green-600');
+            }
+
+            messageBox.classList.remove('hidden');
+
+            // Esconde a mensagem após 3 segundos
+            setTimeout(() => {
+                messageBox.classList.add('hidden');
+            }, 3000);
+        }
+
+        // --- Simulação de Autenticação ---
+
+        /**
+         * (Login) Simula o login.
+         */
+        async function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            // Lógica de login: Busca o usuário pelo email
+            try {
+                // json-server permite filtrar com query params
+                const response = await fetch(`${USERS_API_URL}?email=${email}`);
+                const users = await response.json();
+                
+                const user = users[0]; // Pega o primeiro usuário que bate com o email
+
+                if (user && user.senha === password) {
+                    // Login bem-sucedido
+                    showMessage(`Bem-vindo, ${user.nome}!`);
+                    
+                    // Verifica se é o admin (usando o email como regra de negócio)
+                    if (user.email === 'admin@admin.com') {
+                        isAdmin = true;
+                        adminNavLink.classList.remove('hidden');
+                    }
+                    
+                    logoutLink.classList.remove('hidden');
+                    loginForm.reset();
+                    navigateTo(isAdmin ? 'page-admin' : 'page-home'); // Admin vai para admin, usuário comum para home
+                
+                } else {
+                    // Credenciais inválidas
+                    showMessage('Email ou senha incorretos.', true);
+                    isAdmin = false;
+                }
+            } catch (error) {
+                console.error('Erro no login:', error);
+                showMessage('Erro ao tentar fazer login.', true);
+            }
+        }
+
+        /**
+         * (Logout) Simula o logout.
+         */
+        function handleLogout() {
+            isAdmin = false;
+            adminNavLink.classList.add('hidden');
+            logoutLink.classList.add('hidden');
+            showMessage('Você saiu da sua conta.');
+            navigateTo('page-home');
+        }
+
+
+        // --- Event Listeners Iniciais ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Navegação
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const pageId = e.currentTarget.dataset.page;
+                    if (pageId === 'page-logout') {
+                        handleLogout();
+                    } else {
+                        navigateTo(pageId);
+                    }
+                });
+            });
+
+            // Formulários
+            loginForm.addEventListener('submit', handleLogin);
+            registerForm.addEventListener('submit', handleRegister);
+            editUserForm.addEventListener('submit', handleUpdate);
+
+            // Admin
+            searchButton.addEventListener('click', handleSearch);
+            clearSearchButton.addEventListener('click', () => {
+                searchIdInput.value = '';
+                fetchUsers(); // Recarrega todos
+            });
+
+            // Modals
+            modalCloseButtons.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    closeModal(e.target.closest('.fixed'));
+                });
+            });
+            modalBackdrops.forEach(backdrop => {
+                 backdrop.addEventListener('click', (e) => {
+                    closeModal(e.target.closest('.fixed'));
+                });
+            });
+
+            // Inicia na Home
+            navigateTo('page-home');
+        });
+
+    </script>
+</body>
+</html>

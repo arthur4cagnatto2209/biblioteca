@@ -1,0 +1,47 @@
+{
+    "users": [
+    {
+    "id": "1",
+    "nome": "Admin",
+    "sobrenome": "BookHaven",
+    "cpf": "000.000.000-00",
+    "email": "admin@admin.com",
+    "senha": "admin123",
+    "rua": "Rua da Biblioteca, 123",
+    "cep": "12345-678",
+    "cidade": "São Paulo",
+    "estado": "SP",
+    "telefone": "(11) 98765-4321"
+    }
+    ],
+    "books": [
+    {
+    "id": 1,
+    "title": "O Senhor dos Anéis: A Sociedade do Anel",
+    "author": "J.R.R. Tolkien",
+    "price": 59.90,
+    "imageUrl": "https://www.google.com/url?sa=E&source=gmail&q=https://placehold.co/300x450/5D4037/FFFFFF?text=O+Senhor+dos+An%C3%A9is"
+    },
+    {
+    "id": 2,
+    "title": "Dom Quixote",
+    "author": "Miguel de Cervantes",
+    "price": 45.50,
+    "imageUrl": "https://www.google.com/search?q=https://placehold.co/300x450/0288D1/FFFFFF%3Ftext%3DDom%2BQuixote"
+    },
+    {
+    "id": 3,
+    "title": "Orgulho e Preconceito",
+    "author": "Jane Austen",
+    "price": 39.99,
+    "imageUrl": "https://www.google.com/search?q=https://placehold.co/300x450/D81B60/FFFFFF%3Ftext%3DOrgulho%2Be%2BPreconceito"
+    },
+    {
+    "id": 4,
+    "title": "1984",
+    "author": "George Orwell",
+    "price": 52.00,
+    "imageUrl": "https://www.google.com/search?q=https://placehold.co/300x450/455A64/FFFFFF%3Ftext%3D1984"
+    }
+    ]
+    }
